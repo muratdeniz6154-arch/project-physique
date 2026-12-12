@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PROJECT PHYSIQUE</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #080b12;
+      color: white;
+      font-family: Arial, sans-serif;
+    }
+    header {
+      padding: 25px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #242a35;
+    }
+    .logo { font-size: 25px; font-weight: bold; }
+    .logo span { color: #ff7628; }
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 20px;
+    }
+    .hero {
+      padding: 100px 8%;
+      text-align: center;
+    }
+    .hero h1 {
+      font-size: clamp(40px, 7vw, 75px);
+      margin-bottom: 15px;
+    }
+    .hero h1 span { color: #ff7628; }
+    .hero p { color: #aab1c0; font-size: 18px; }
+    button {
+      background: #ff7628;
+      border: 0;
+      padding: 15px 28px;
+      color: white;
+      font-weight: bold;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+    .features {
+      padding: 30px 8% 80px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: #121925;
+      border: 1px solid #273244;
+      padding: 25px;
+      border-radius: 12px;
+    }
+    .card h2 { color: #ff7628; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">PROJECT <span>PHYSIQUE</span></div>
+    <nav>
+      <a href="#features">Özellikler</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>BUILD YOUR <span>PHYSIQUE.</span></h1>
+    <p>Antrenmanını takip et. Beslenmeni yönet. Hedefine ulaş.</p>
+    <button onclick="alert('PROJECT PHYSIQUE yakında!')">
+      BAŞLA
+    </button>
+  </section>
+
+  <section class="features" id="features">
+    <div class="card">
+      <h2>ANTRENMAN</h2>
+      <p>Egzersizlerini ve antrenmanlarını takip et.</p>
+    </div>
+    <div class="card">
+      <h2>BESLENME</h2>
+      <p>Günlük beslenme hedeflerini yönet.</p>
+    </div>
+    <div class="card">
+      <h2>VÜCUT TAKİBİ</h2>
+      <p>Kilonu ve gelişimini kaydet.</p>
+    </div>
+    <div class="card">
+      <h2>PLANLAMA</h2>
+      <p>Hedeflerine uygun plan oluştur.</p>
+    </div>
+  </section>
+</body>
+</html>
