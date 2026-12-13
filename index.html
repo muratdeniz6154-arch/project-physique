@@ -4,424 +4,880 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
 <title>PROJECT PHYSIQUE</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{--bg:#080a0e;--panel:#11151d;--line:#252b36;--orange:#ff7628;--muted:#a1a9b7;--white:#fff}
+:root{--bg:#090909;--panel:#141414;--panel2:#1b1b1b;--orange:#ff7628;--text:#f5f5f5;--muted:#999;--line:#292929;--green:#50c878;--red:#ff5555}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,sans-serif}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif}
 button,input,select,textarea{font:inherit}
 button{cursor:pointer}
-header{height:75px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:sticky;top:0;background:#080a0ef2;z-index:5}
-.logo{font-size:21px;font-weight:900;letter-spacing:1px}.logo span,.orange{color:var(--orange)}
-nav{display:flex;gap:18px;align-items:center}
-nav a{color:white;text-decoration:none;font-size:14px}
-.btn{border:0;border-radius:7px;padding:13px 20px;background:var(--orange);color:white;font-weight:bold}
-.btn.secondary{background:#202733;border:1px solid #343d4b}
-.btn.small{padding:9px 13px;font-size:13px}
-.container{width:min(1100px,90%);margin:auto}
-.hero{min-height:570px;display:flex;align-items:center;padding:75px 0;background:radial-gradient(ellipse at 80% 40%,#6b321b44,transparent 45%)}
-.hero-content{max-width:720px}
-.eyebrow{color:var(--orange);font-size:12px;letter-spacing:3px;font-weight:bold}
-h1{font-size:clamp(42px,7vw,76px);line-height:1.04;margin:20px 0}
-.hero p{color:var(--muted);font-size:17px;line-height:1.8;max-width:620px}
-.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
-.hero-image{width:100%;height:330px;object-fit:cover;border-radius:15px;filter:brightness(.72);margin-top:35px}
-.section{padding:65px 0}
-.section h2{font-size:34px;margin:10px 0}
-.sub{color:var(--muted);line-height:1.7}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:17px;margin-top:28px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:23px}
-.card h3{margin-top:0}
-.card p{color:var(--muted);line-height:1.6;font-size:14px}
-.feature-number{color:var(--orange);font-size:25px;font-weight:bold}
-footer{padding:30px 7%;border-top:1px solid var(--line);color:var(--muted);text-align:center;font-size:13px}
 .hidden{display:none!important}
-#authArea{min-height:75vh;display:grid;place-items:center;padding:35px 15px}
-.auth-card{width:min(430px,100%);background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:30px}
-.field{margin:15px 0}
-.field label{display:block;color:#c4cad3;font-size:13px;margin-bottom:8px}
-.field input,.field select,.field textarea{width:100%;background:#090d13;border:1px solid #303947;color:white;border-radius:7px;padding:13px;outline:none}
+a{color:inherit}
+.topbar{height:70px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 6%;position:sticky;top:0;background:#090909ed;z-index:10}
+.logo{font-size:20px;font-weight:900;letter-spacing:1px}.logo span{color:var(--orange)}
+.nav-actions{display:flex;gap:10px;align-items:center}
+.btn{border:0;border-radius:8px;padding:12px 18px;background:var(--orange);color:#111;font-weight:800}
+.btn:hover{filter:brightness(1.1)}
+.btn.secondary{background:#252525;color:white;border:1px solid #383838}
+.btn.danger{background:#481c1c;color:#ffaaaa}
+.btn.small{padding:8px 12px;font-size:13px}
+.hero{min-height:620px;display:flex;align-items:center;padding:70px 8%;background:linear-gradient(90deg,#090909 0%,#090909ed 45%,#09090955 100%),url('https://images.pexels.com/photos/5327528/pexels-photo-5327528.jpeg') center/cover}
+.hero-content{max-width:680px}
+.eyebrow{color:var(--orange);font-size:12px;font-weight:900;letter-spacing:3px;text-transform:uppercase}
+h1{font-size:clamp(42px,7vw,76px);line-height:1.02;margin:18px 0}
+.hero p{color:#c3c3c3;line-height:1.8;font-size:17px;max-width:600px}
+.hero-buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.section{padding:75px 8%;max-width:1450px;margin:auto}
+.section h2{font-size:34px;margin:10px 0}
+.muted{color:var(--muted);line-height:1.7}
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}
+.feature{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px}
+.feature .symbol{font-size:25px;color:var(--orange)}
+.feature h3{margin-bottom:8px}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.gallery img{width:100%;height:280px;object-fit:cover;border-radius:12px}
+.footer{padding:35px 8%;border-top:1px solid var(--line);color:var(--muted);text-align:center}
+.auth-wrap{min-height:calc(100vh - 70px);display:grid;place-items:center;padding:30px}
+.auth-card{width:min(440px,100%);background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:30px}
+.auth-card h2{margin-top:0}
+.field{display:flex;flex-direction:column;gap:7px;margin:14px 0}
+.field label{font-size:13px;color:#bbb}
+.field input,.field select,.field textarea{width:100%;background:#090909;border:1px solid #363636;border-radius:8px;padding:12px;color:white;outline:none}
 .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--orange)}
-#app{padding:35px 0 70px}
-.app-top{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
-.tabs{display:flex;gap:8px;overflow-x:auto;padding:20px 0}
-.tab{white-space:nowrap;background:#171d27;color:#ddd;border:1px solid var(--line);border-radius:7px;padding:11px 15px}
-.tab.active{background:var(--orange);color:white;border-color:var(--orange)}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:24px;margin-top:10px}
-.panel h2{margin-top:0}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:13px;margin:20px 0}
-.stat{background:#171d27;padding:18px;border-radius:10px}
-.stat strong{display:block;font-size:25px;color:var(--orange);margin-top:8px}
-.notice{padding:13px;border-radius:8px;background:#17251f;color:#a9e6c2;margin:12px 0;font-size:14px}
-.error{background:#351b1b;color:#ffb5a8}
-.exercise-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
-.exercise{padding:13px;background:#171d27;border-radius:8px}
-.exercise small{display:block;color:var(--muted);margin-top:5px}
-.actions-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
-.muted{color:var(--muted);font-size:13px}
-@media(max-width:650px){header{padding:0 5%;height:65px}nav{gap:10px}nav a{font-size:12px}.hero{min-height:auto;padding:65px 0}.hero-image{height:230px}.section{padding:45px 0}}
+.field textarea{min-height:90px;resize:vertical}
+.notice{padding:12px;border-radius:8px;background:#292015;color:#ffd0a8;margin:14px 0;line-height:1.5;font-size:14px}
+.message{font-size:13px;line-height:1.5;margin-top:12px;color:#ffbd8a}
+.dashboard{min-height:100vh}
+.appbar{display:flex;align-items:center;justify-content:space-between;padding:18px 5%;border-bottom:1px solid var(--line);gap:12px}
+.app-layout{display:grid;grid-template-columns:230px 1fr;min-height:calc(100vh - 70px)}
+.sidebar{border-right:1px solid var(--line);padding:22px 14px;background:#0d0d0d}
+.side-title{font-size:11px;color:#777;letter-spacing:2px;padding:10px}
+.tab-btn{display:block;width:100%;text-align:left;padding:13px;border:0;border-radius:8px;background:transparent;color:#bbb;margin:3px 0}
+.tab-btn:hover,.tab-btn.active{background:#2a1b12;color:var(--orange)}
+.main{padding:30px 4%;max-width:1400px;width:100%;margin:auto}
+.page-title{font-size:30px;margin:0 0 6px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:24px 0}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
+.stat small{color:var(--muted)}
+.stat strong{display:block;font-size:26px;margin-top:10px;color:var(--orange)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:22px;margin:16px 0}
+.panel h3{margin-top:0}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+.list{display:flex;flex-direction:column;gap:10px}
+.list-item{background:#1b1b1b;border:1px solid #303030;border-radius:9px;padding:13px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.list-item strong{display:block}
+.list-item small{color:var(--muted);display:block;margin-top:5px}
+.empty{color:var(--muted);padding:16px 0}
+.exercise-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.exercise{background:#1b1b1b;border:1px solid var(--line);border-radius:9px;padding:13px}
+.exercise b{display:block;margin-bottom:5px}
+.exercise small{color:var(--muted)}
+.progress{height:9px;background:#333;border-radius:10px;overflow:hidden;margin-top:10px}
+.progress span{display:block;height:100%;background:var(--orange)}
+.table-scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+td,th{padding:12px;text-align:left;border-bottom:1px solid var(--line);font-size:14px}
+th{color:var(--orange)}
+.status{font-size:12px;color:var(--green)}
+@media(max-width:900px){.feature-grid,.gallery{grid-template-columns:repeat(2,1fr)}.cards{grid-template-columns:repeat(2,1fr)}.app-layout{grid-template-columns:1fr}.sidebar{display:flex;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);padding:8px}.side-title{display:none}.tab-btn{white-space:nowrap;width:auto;margin:0 3px}.main{padding:22px 16px}}
+@media(max-width:600px){.topbar{padding:0 15px}.logo{font-size:16px}.nav-actions .btn{padding:9px 11px;font-size:12px}.hero{padding:65px 22px;min-height:560px}.hero p{font-size:15px}.section{padding:55px 20px}.feature-grid,.gallery,.exercise-grid{grid-template-columns:1fr}.gallery img{height:230px}.cards{gap:8px}.stat{padding:13px}.stat strong{font-size:21px}.form-grid{grid-template-columns:1fr}.auth-card{padding:22px}}
 </style>
 </head>
 <body>
 
-<header>
- <div class="logo">PROJECT <span>PHYSIQUE</span></div>
- <nav id="publicNav">
-  <a href="#features">Özellikler</a>
-  <a href="#about">Hakkında</a>
-  <button class="btn small" onclick="showAuth('login')">Giriş yap</button>
- </nav>
- <nav id="userNav" class="hidden">
-  <span id="navUser" class="muted"></span>
-  <button class="btn small secondary" onclick="logout()">Çıkış</button>
- </nav>
+<header class="topbar">
+  <div class="logo">PROJECT <span>PHYSIQUE</span></div>
+  <div class="nav-actions" id="publicNav">
+    <button class="btn secondary" id="loginNav">Giriş yap</button>
+    <button class="btn" id="signupNav">Kayıt ol</button>
+  </div>
 </header>
 
-<main id="landing">
- <section class="hero">
-  <div class="container hero-content">
-   <div class="eyebrow">BUILT FOR YOUR PROGRESS</div>
-   <h1>Hayalindeki Fiziğini <span class="orange">İnşa Et.</span></h1>
-   <p>Vücudun. İlerlemen. Sistemin. Antrenman, beslenme, uyku ve ölçümlerini tek bir yerde takip et. Hedefini belirle, gelişimini kaydet ve ilerlemeni gör.</p>
-   <div class="actions">
-    <button class="btn" onclick="showAuth('register')">Hemen başla →</button>
-    <button class="btn secondary" onclick="showAuth('login')">Giriş yap</button>
-   </div>
-   <img class="hero-image" src="https://images.pexels.com/photos/5327528/pexels-photo-5327528.jpeg" alt="Spor salonunda antrenman">
+<section id="landing">
+  <div class="hero">
+    <div class="hero-content">
+      <div class="eyebrow">Built for serious training</div>
+      <h1>Hayalindeki Fiziğini İnşa Et</h1>
+      <p>Vücudun. İlerlemen. Sistemin. Antrenman, beslenme, uyku ve ölçümlerini tek bir yerde takip et. Hedefini belirle, gelişimini adım adım gör.</p>
+      <div class="hero-buttons">
+        <button class="btn" id="startBtn">Başla</button>
+        <button class="btn secondary" id="heroLogin">Giriş yap</button>
+      </div>
+      <p style="font-size:12px;margin-top:25px">Yolculuğun sana özeldir. Hesabına ait veriler yalnızca hesabınla erişilebilir.</p>
+    </div>
   </div>
- </section>
 
- <section class="section container" id="features">
-  <div class="eyebrow">TEK PLATFORM</div>
-  <h2>Her şey tek bir sistemde.</h2>
-  <p class="sub">Altı modül. Tek bir profil. Kendi gelişim yolculuğun.</p>
-  <div class="grid">
-   <div class="card"><div class="feature-number">01</div><h3>Antrenman takibi</h3><p>Set, tekrar, ağırlık ve notlarını kaydet. Antrenman geçmişini takip et.</p></div>
-   <div class="card"><div class="feature-number">02</div><h3>Egzersiz kütüphanesi</h3><p>Temel egzersizleri ve çalıştırdıkları kas gruplarını keşfet.</p></div>
-   <div class="card"><div class="feature-number">03</div><h3>Beslenme</h3><p>Öğünlerini ve günlük beslenme kayıtlarını düzenle.</p></div>
-   <div class="card"><div class="feature-number">04</div><h3>Toparlanma</h3><p>Uyku süreni ve kas yorgunluğunu kaydet.</p></div>
-   <div class="card"><div class="feature-number">05</div><h3>Vücut takibi</h3><p>Kilo ve vücut ölçümlerindeki değişimleri izle.</p></div>
-   <div class="card"><div class="feature-number">06</div><h3>Planlama ve analiz</h3><p>Haftalık antrenman planını ve ilerleme kayıtlarını düzenle.</p></div>
+  <div class="section">
+    <div class="eyebrow">One system. One goal.</div>
+    <h2>Her şey tek bir sistemde</h2>
+    <p class="muted">Altı modül, tek bir profil, tek bir hedef seti.</p>
+    <div class="feature-grid">
+      <div class="feature"><div class="symbol">01</div><h3>Antrenman takibi</h3><p class="muted">Set, tekrar, ağırlık ve notlarını kaydet. Antrenmanlarını takip et.</p></div>
+      <div class="feature"><div class="symbol">02</div><h3>Egzersiz kütüphanesi</h3><p class="muted">Egzersizleri, hedef kas gruplarını ve uygulama notlarını incele.</p></div>
+      <div class="feature"><div class="symbol">03</div><h3>Beslenme</h3><p class="muted">Öğünlerini, kalori ve makro değerlerini kaydet.</p></div>
+      <div class="feature"><div class="symbol">04</div><h3>Toparlanma</h3><p class="muted">Uyku süreni, enerjini ve kas ağrını takip et.</p></div>
+      <div class="feature"><div class="symbol">05</div><h3>Vücut takibi</h3><p class="muted">Kilonu ve vücut ölçülerini zaman içinde kaydet.</p></div>
+      <div class="feature"><div class="symbol">06</div><h3>Planlayıcı ve analiz</h3><p class="muted">Haftalık planını oluştur ve kayıtlarını incele.</p></div>
+    </div>
   </div>
- </section>
- <section class="section container" id="about">
-  <div class="card">
-   <div class="eyebrow">YOUR JOURNEY STARTS HERE</div>
-   <h2>Başlamaya hazır mısın?</h2>
-   <p class="sub">Profilini oluştur ve kendi gelişim kayıtlarını tutmaya başla.</p>
-   <button class="btn" onclick="showAuth('register')">Hesap oluştur →</button>
-  </div>
- </section>
-</main>
 
-<section id="authArea" class="hidden">
- <div class="auth-card">
-  <div class="eyebrow">PROJECT PHYSIQUE</div>
-  <h2 id="authTitle">Hesap oluştur</h2>
-  <p class="sub" id="authDescription">Gelişim yolculuğuna başla.</p>
-  <div id="authMessage"></div>
-  <form id="authForm">
-   <div class="field" id="nameField"><label>Adın</label><input id="fullName" autocomplete="name" placeholder="Ad soyad"></div>
-   <div class="field"><label>E-posta</label><input id="email" type="email" required autocomplete="email" placeholder="ornek@mail.com"></div>
-   <div class="field"><label>Şifre</label><input id="password" type="password" required minlength="6" autocomplete="new-password" placeholder="En az 6 karakter"></div>
-   <button class="btn" id="authSubmit" style="width:100%">Hesap oluştur</button>
-  </form>
-  <p class="muted" id="authSwitch">Zaten hesabın var mı? <a href="#" onclick="showAuth('login');return false" class="orange">Giriş yap</a></p>
-  <button class="btn secondary" onclick="showLanding()" style="width:100%">Ana sayfaya dön</button>
- </div>
+  <div class="section">
+    <div class="eyebrow">Discipline creates progress</div>
+    <h2>Her gün daha güçlü</h2>
+    <div class="gallery">
+      <img src="https://images.pexels.com/photos/32085334/pexels-photo-32085334.jpeg" alt="Fitness antrenmanı">
+      <img src="https://images.pexels.com/photos/16080056/pexels-photo-16080056.jpeg" alt="Spor salonu">
+      <img src="https://images.pexels.com/photos/6389516/pexels-photo-6389516.jpeg" alt="Ağırlık antrenmanı">
+    </div>
+  </div>
+  <div class="section" style="text-align:center">
+    <div class="eyebrow">Your journey starts here</div>
+    <h2>Başlamaya hazır mısın?</h2>
+    <p class="muted">Profilini oluştur ve gelişimini takip etmeye başla.</p>
+    <button class="btn" id="bottomSignup">Hesap oluştur →</button>
+  </div>
+  <footer class="footer">PROJECT PHYSIQUE · Train with purpose.</footer>
 </section>
 
-<main id="app" class="hidden">
- <div class="container">
-  <div class="app-top">
-   <div><div class="eyebrow">PERSONAL DASHBOARD</div><h1 style="font-size:34px;margin:8px 0">Merhaba, <span class="orange" id="welcomeName">sporcu</span></h1><p class="muted">Gelişimini bugün de takip et.</p></div>
-   <button class="btn secondary" onclick="saveData()">Verileri kaydet</button>
+<section id="authArea" class="auth-wrap hidden">
+  <div class="auth-card">
+    <button class="btn secondary small" id="backHome">← Ana sayfa</button>
+    <h2 id="authTitle">Hesap oluştur</h2>
+    <p class="muted" id="authDescription">PROJECT PHYSIQUE hesabını oluştur.</p>
+    <form id="authForm">
+      <div class="field" id="nameField">
+        <label for="authName">Ad soyad</label>
+        <input id="authName" type="text" maxlength="80" autocomplete="name" placeholder="Adın ve soyadın">
+      </div>
+      <div class="field">
+        <label for="authEmail">E-posta</label>
+        <input id="authEmail" type="email" required autocomplete="email" placeholder="ornek@email.com">
+      </div>
+      <div class="field">
+        <label for="authPassword">Şifre</label>
+        <input id="authPassword" type="password" required minlength="8" autocomplete="new-password" placeholder="En az 8 karakter">
+      </div>
+      <button class="btn" style="width:100%" id="authSubmit" type="submit">Hesap oluştur</button>
+    </form>
+    <div class="message" id="authMessage" role="status"></div>
+    <p class="muted" style="font-size:13px;margin-top:20px">
+      <span id="switchText">Zaten hesabın var mı?</span>
+      <a href="#" id="switchAuth" style="color:var(--orange)">Giriş yap</a>
+    </p>
   </div>
-  <div class="stats">
-   <div class="stat">Antrenman kayıtları<strong id="workoutCount">0</strong></div>
-   <div class="stat">Beslenme kayıtları<strong id="foodCount">0</strong></div>
-   <div class="stat">Ölçüm kayıtları<strong id="measureCount">0</strong></div>
+</section>
+
+<section id="appArea" class="dashboard hidden">
+  <div class="appbar">
+    <div><div class="logo">PROJECT <span>PHYSIQUE</span></div><small class="muted" id="userEmail"></small></div>
+    <button class="btn secondary small" id="logoutBtn">Çıkış yap</button>
   </div>
-  <div class="tabs">
-   <button class="tab active" data-tab="dashboard">Genel bakış</button>
-   <button class="tab" data-tab="profile">Profilim</button>
-   <button class="tab" data-tab="workout">Antrenman</button>
-   <button class="tab" data-tab="exercise">Egzersizler</button>
-   <button class="tab" data-tab="nutrition">Beslenme</button>
-   <button class="tab" data-tab="recovery">Toparlanma</button>
-   <button class="tab" data-tab="body">Vücut takibi</button>
-   <button class="tab" data-tab="planner">Planlayıcı</button>
+  <div class="app-layout">
+    <aside class="sidebar">
+      <div class="side-title">MENÜ</div>
+      <button class="tab-btn active" data-tab="overview">⌂ Genel Bakış</button>
+      <button class="tab-btn" data-tab="profile">◎ Profilim</button>
+      <button class="tab-btn" data-tab="workouts">▣ Antrenman</button>
+      <button class="tab-btn" data-tab="exercises">＋ Egzersizler</button>
+      <button class="tab-btn" data-tab="nutrition">◉ Beslenme</button>
+      <button class="tab-btn" data-tab="recovery">☾ Toparlanma</button>
+      <button class="tab-btn" data-tab="measurements">↗ Vücut Takibi</button>
+      <button class="tab-btn" data-tab="planner">▦ Planlayıcı</button>
+    </aside>
+    <main class="main" id="mainContent"></main>
   </div>
-
-  <section class="panel tab-content" id="tab-dashboard">
-   <div class="eyebrow">OVERVIEW</div><h2>Gelişim panelin</h2>
-   <p class="sub">Burada kaydettiğin çalışmaların özetini görebilirsin.</p>
-   <div id="recentActivity" class="card"><p class="muted">Henüz kayıt bulunmuyor. İlk kaydını oluşturmak için modüllerden birini aç.</p></div>
-  </section>
-
-  <section class="panel tab-content hidden" id="tab-profile">
-   <h2>Profil bilgileri</h2>
-   <div class="field"><label>Ad soyad</label><input id="pName"></div>
-   <div class="field"><label>Yaş</label><input id="pAge" type="number" min="13" max="100"></div>
-   <div class="field"><label>Boy (cm)</label><input id="pHeight" type="number" min="100" max="250"></div>
-   <div class="field"><label>Kilo (kg)</label><input id="pWeight" type="number" min="20" max="300" step=".1"></div>
-   <div class="field"><label>Hedefin</label><select id="pGoal"><option value="">Seç</option><option>Kas ve güç gelişimi</option><option>Genel fitness</option><option>Kondisyon geliştirme</option><option>Sağlıklı alışkanlıklar</option></select></div>
-   <button class="btn" onclick="saveProfile()">Profili kaydet</button>
-  </section>
-
-  <section class="panel tab-content hidden" id="tab-workout">
-   <h2>Antrenman kaydı</h2>
-   <div class="field"><label>Egzersiz adı</label><input id="wExercise" placeholder="Örn. Bench Press"></div>
-   <div class="grid">
-    <div class="field"><label>Set</label><input id="wSets" type="number" min="1" max="30"></div>
-    <div class="field"><label>Tekrar</label><input id="wReps" type="number" min="1" max="100"></div>
-    <div class="field"><label>Ağırlık (kg)</label><input id="wWeight" type="number" min="0" step=".5"></div>
-   </div>
-   <div class="field"><label>Not</label><textarea id="wNotes" rows="2" placeholder="Antrenman notun..."></textarea></div>
-   <button class="btn" onclick="addWorkout()">Antrenmanı kaydet</button>
-   <div id="workoutList"></div>
-  </section>
-
-  <section class="panel tab-content hidden" id="tab-exercise">
-   <h2>Egzersiz kütüphanesi</h2>
-   <p class="sub">Kas gruplarına göre temel egzersizler.</p>
-   <div class="exercise-list" id="exerciseList"></div>
-  </section>
-
-  <section class="panel tab-content hidden" id="tab-nutrition">
-   <h2>Beslenme günlüğü</h2>
-   <div class="field"><label>Yiyecek / öğün</label><input id="fName" placeholder="Örn. Yumurta ve ekmek"></div>
-   <div class="grid">
-    <div class="field"><label>Kalori (isteğe bağlı)</label><input id="fCalories" type="number" min="0"></div>
-    <div class="field"><label>Protein (gram)</label><input id="fProtein" type="number" min="0"></div>
-    <div class="field"><label>Karbonhidrat (gram)</label><input id="fCarbs" type="number" min="0"></div>
-    <div class="field"><label>Yağ (gram)</label><input id="fFat" type="number" min="0"></div>
-   </div>
-   <button class="btn" onclick="addFood()">Öğünü kaydet</button>
-   <div id="foodList"></div>
-  </section>
-
-  <section class="panel tab-content hidden" id="tab-recovery">
-   <h2>Uyku ve toparlanma</h2>
-   <div class="field"><label>Uyku süresi (saat)</label><input id="rSleep" type="number" min="0" max="24" step=".5"></div>
-   <div class="field"><label>Kas yorgunluğu</label><select id="rSoreness"><option value="1">1 - Çok az</option><option value="2">2 - Az</option><option value="3" selected>3 - Orta</option><option value="4">4 - Yüksek</option><option value="5">5 - Çok yüksek</option></select></div>
-   <div class="field"><label>Not</label><textarea id="rNotes" rows="2"></textarea></div>
-   <button class="btn" onclick="addRecovery()">Toparlanmayı kaydet</button>
-   <div id="recoveryList"></div>
-  </section>
-
-  <section class="panel tab-content hidden" id="tab-body">
-   <h2>Vücut ölçümleri</h2>
-   <div class="field"><label>Kilo (kg)</label><input id="bWeight" type="number" step=".1" min="20" max="300"></div>
-   <div class="grid">
-    <div class="field"><label>Göğüs (cm)</label><input id="bChest" type="number" step=".1"></div>
-    <div class="field"><label>Bel (cm)</label><input id="bWaist" type="number" step=".1"></div>
-    <div class="field"><label>Kol (cm)</label><input id="bArm" type="number" step=".1"></div>
-    <div class="field"><label>Bacak (cm)</label><input id="bLeg" type="number" step=".1"></div>
-   </div>
-   <button class="btn" onclick="addMeasure()">Ölçümü kaydet</button>
-   <div id="measureList"></div>
-  </section>
-
-  <section class="panel tab-content hidden" id="tab-planner">
-   <h2>Haftalık planlayıcı</h2>
-   <div class="field"><label>Gün</label><select id="planDay"><option>Pazartesi</option><option>Salı</option><option>Çarşamba</option><option>Perşembe</option><option>Cuma</option><option>Cumartesi</option><option>Pazar</option></select></div>
-   <div class="field"><label>Plan / antrenman</label><input id="planName" placeholder="Örn. Göğüs ve triceps"></div>
-   <div class="field"><label>Not</label><input id="planNotes"></div>
-   <button class="btn" onclick="addPlan()">Plana ekle</button>
-   <div id="planList"></div>
-  </section>
- </div>
-</main>
-
-<footer>PROJECT PHYSIQUE · Vücudun. İlerlemen. Sistemin.</footer>
+</section>
 
 <script>
+"use strict";
+
+/* PROJECT PHYSIQUE - Supabase bağlantısı */
 const SUPABASE_URL = "https://dodohzagipshjftfsosx.supabase.co";
 const SUPABASE_KEY = "sb_publishable_G5KUU0hAv9qToY29-bN_EQ__J3RD74z";
-const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const $ = (id) => document.getElementById(id);
+const landing = $("landing");
+const authArea = $("authArea");
+const appArea = $("appArea");
+const mainContent = $("mainContent");
 
 let currentUser = null;
-let data = {workouts:[],foods:[],recoveries:[],measurements:[],plans:[],profile:{}};
-let authMode = "register";
+let authMode = "signup";
+let activeTab = "overview";
+let saving = false;
 
-function showAuth(mode){
- authMode=mode;
- document.getElementById("landing").classList.add("hidden");
- document.getElementById("app").classList.add("hidden");
- document.getElementById("authArea").classList.remove("hidden");
- document.getElementById("authTitle").textContent=mode==="register"?"Hesap oluştur":"Giriş yap";
- document.getElementById("authDescription").textContent=mode==="register"?"Gelişim yolculuğuna başla.":"Hesabına giriş yap.";
- document.getElementById("authSubmit").textContent=mode==="register"?"Hesap oluştur":"Giriş yap";
- document.getElementById("nameField").classList.toggle("hidden",mode==="login");
- document.getElementById("password").autocomplete=mode==="login"?"current-password":"new-password";
- document.getElementById("authSwitch").innerHTML=mode==="register"?'Zaten hesabın var mı? <a href="#" onclick="showAuth(\\'login\\');return false" class="orange">Giriş yap</a>':'Hesabın yok mu? <a href="#" onclick="showAuth(\\'register\\');return false" class="orange">Kayıt ol</a>';
- document.getElementById("authMessage").innerHTML="";
-}
-function showLanding(){
- document.getElementById("authArea").classList.add("hidden");
- document.getElementById("app").classList.add("hidden");
- document.getElementById("landing").classList.remove("hidden");
-}
-function message(id,msg,error=false){
- document.getElementById(id).innerHTML='<div class="notice '+(error?'error':'')+'">'+escapeHtml(msg)+'</div>';
-}
-function escapeHtml(value){
- return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-}
-document.getElementById("authForm").addEventListener("submit",async e=>{
- e.preventDefault();
- const email=document.getElementById("email").value.trim();
- const password=document.getElementById("password").value;
- const name=document.getElementById("fullName").value.trim();
- const btn=document.getElementById("authSubmit");
- btn.disabled=true;btn.textContent="İşleniyor...";
- try{
-  let result;
-  if(authMode==="register"){
-   result=await db.auth.signUp({email,password,options:{data:{full_name:name}}});
-  }else{
-   result=await db.auth.signInWithPassword({email,password});
-  }
-  if(result.error)throw result.error;
-  if(authMode==="register"&&!result.data.session){
-   message("authMessage","Kayıt başarılı! E-posta adresine gelen doğrulama bağlantısına tıkla. Ardından giriş yapabilirsin.");
-  }else if(result.data.user){
-   currentUser=result.data.user;
-   await loadUserData();
-   openApp();
-  }
- }catch(err){message("authMessage",err.message||"Bir hata oluştu.",true)}
- finally{btn.disabled=false;btn.textContent=authMode==="register"?"Hesap oluştur":"Giriş yap"}
+const emptyData = () => ({
+  workouts: [],
+  foods: [],
+  recoveries: [],
+  measurements: [],
+  plans: [],
+  profile: {}
 });
 
-async function loadUserData(){
- const {data:row,error}=await db.from("user_data").select("data").eq("user_id",currentUser.id).maybeSingle();
- if(error)throw error;
- data={...data,...(row?.data||{})};
- const {data:profile,error:profileError}=await db.from("profiles").select("*").eq("user_id",currentUser.id).maybeSingle();
- if(profileError)throw profileError;
- data.profile={...(data.profile||{}),...(profile||{})};
+let appData = emptyData();
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+  }[char]));
 }
-async function saveData(){
- if(!currentUser)return;
- const {error}=await db.from("user_data").upsert({user_id:currentUser.id,data,updated_at:new Date().toISOString()},{onConflict:"user_id"});
- if(error){alert("Kayıt hatası: "+error.message);return}
- updateDashboard();
- alert("Verilerin başarıyla kaydedildi.");
+
+function showMessage(id, message, isError = false) {
+  const element = $(id);
+  if (!element) return;
+  element.textContent = message;
+  element.style.color = isError ? "#ff7777" : "#ffbd8a";
 }
-async function saveProfile(){
- const profile={
-  user_id:currentUser.id,
-  full_name:document.getElementById("pName").value.trim(),
-  age:parseInt(document.getElementById("pAge").value)||null,
-  height_cm:parseFloat(document.getElementById("pHeight").value)||null,
-  weight_kg:parseFloat(document.getElementById("pWeight").value)||null,
-  fitness_goal:document.getElementById("pGoal").value,
-  updated_at:new Date().toISOString()
- };
- const {error}=await db.from("profiles").upsert(profile,{onConflict:"user_id"});
- if(error){alert("Profil kaydedilemedi: "+error.message);return}
- data.profile={...data.profile,...profile};
- document.getElementById("welcomeName").textContent=profile.full_name||"sporcu";
- alert("Profilin kaydedildi.");
+
+function showLanding() {
+  landing.classList.remove("hidden");
+  authArea.classList.add("hidden");
+  appArea.classList.add("hidden");
 }
-function openApp(){
- document.getElementById("landing").classList.add("hidden");
- document.getElementById("authArea").classList.add("hidden");
- document.getElementById("app").classList.remove("hidden");
- document.getElementById("publicNav").classList.add("hidden");
- document.getElementById("userNav").classList.remove("hidden");
- const name=data.profile?.full_name||currentUser.email;
- document.getElementById("navUser").textContent=name;
- document.getElementById("welcomeName").textContent=name.split(" ")[0];
- document.getElementById("pName").value=data.profile?.full_name||"";
- document.getElementById("pAge").value=data.profile?.age||"";
- document.getElementById("pHeight").value=data.profile?.height_cm||"";
- document.getElementById("pWeight").value=data.profile?.weight_kg||"";
- document.getElementById("pGoal").value=data.profile?.fitness_goal||"";
- renderAll();
+
+function showAuth(mode) {
+  authMode = mode;
+  landing.classList.add("hidden");
+  appArea.classList.add("hidden");
+  authArea.classList.remove("hidden");
+
+  const isSignup = mode === "signup";
+  $("authTitle").textContent = isSignup ? "Hesap oluştur" : "Tekrar hoş geldin";
+  $("authDescription").textContent = isSignup ? "PROJECT PHYSIQUE hesabını oluştur." : "Hesabına giriş yap.";
+  $("authSubmit").textContent = isSignup ? "Hesap oluştur" : "Giriş yap";
+  $("nameField").classList.toggle("hidden", !isSignup);
+  $("authPassword").autocomplete = isSignup ? "new-password" : "current-password";
+  $("switchText").textContent = isSignup ? "Zaten hesabın var mı?" : "Henüz hesabın yok mu?";
+  $("switchAuth").textContent = isSignup ? "Giriş yap" : "Kayıt ol";
+  showMessage("authMessage", "");
 }
-async function logout(){
- await db.auth.signOut();
- currentUser=null;
- data={workouts:[],foods:[],recoveries:[],measurements:[],plans:[],profile:{}};
- document.getElementById("userNav").classList.add("hidden");
- document.getElementById("publicNav").classList.remove("hidden");
- showLanding();
+
+function showApp() {
+  landing.classList.add("hidden");
+  authArea.classList.add("hidden");
+  appArea.classList.remove("hidden");
+  $("userEmail").textContent = currentUser?.email || "";
+  renderTab();
 }
-document.querySelectorAll(".tab").forEach(btn=>btn.addEventListener("click",()=>{
- document.querySelectorAll(".tab").forEach(b=>b.classList.remove("active"));
- document.querySelectorAll(".tab-content").forEach(p=>p.classList.add("hidden"));
- btn.classList.add("active");
- document.getElementById("tab-"+btn.dataset.tab).classList.remove("hidden");
-}));
-function addWorkout(){
- const name=document.getElementById("wExercise").value.trim();
- if(!name)return alert("Egzersiz adını yaz.");
- data.workouts.unshift({name,sets:document.getElementById("wSets").value,reps:document.getElementById("wReps").value,weight:document.getElementById("wWeight").value,notes:document.getElementById("wNotes").value,date:new Date().toLocaleDateString("tr-TR")});
- ["wExercise","wSets","wReps","wWeight","wNotes"].forEach(id=>document.getElementById(id).value="");
- saveData();renderAll();
+
+function setActiveTab(tab) {
+  activeTab = tab;
+  document.querySelectorAll(".tab-btn").forEach(button => {
+    button.classList.toggle("active", button.dataset.tab === tab);
+  });
+  renderTab();
 }
-function addFood(){
- const name=document.getElementById("fName").value.trim();
- if(!name)return alert("Yiyecek veya öğün adını yaz.");
- data.foods.unshift({name,calories:document.getElementById("fCalories").value,protein:document.getElementById("fProtein").value,carbs:document.getElementById("fCarbs").value,fat:document.getElementById("fFat").value,date:new Date().toLocaleDateString("tr-TR")});
- ["fName","fCalories","fProtein","fCarbs","fFat"].forEach(id=>document.getElementById(id).value="");
- saveData();renderAll();
+
+function dateText(value) {
+  if (!value) return "Tarih belirtilmedi";
+  const date = new Date(value + (value.length === 10 ? "T00:00:00" : ""));
+  return Number.isNaN(date.getTime()) ? escapeHTML(value) : date.toLocaleDateString("tr-TR");
 }
-function addRecovery(){
- data.recoveries.unshift({sleep:document.getElementById("rSleep").value,soreness:document.getElementById("rSoreness").value,notes:document.getElementById("rNotes").value,date:new Date().toLocaleDateString("tr-TR")});
- saveData();renderAll();
+
+function today() {
+  const d = new Date();
+  const offset = d.getTimezoneOffset();
+  return new Date(d.getTime() - offset * 60000).toISOString().slice(0,10);
 }
-function addMeasure(){
- data.measurements.unshift({weight:document.getElementById("bWeight").value,chest:document.getElementById("bChest").value,waist:document.getElementById("bWaist").value,arm:document.getElementById("bArm").value,leg:document.getElementById("bLeg").value,date:new Date().toLocaleDateString("tr-TR")});
- saveData();renderAll();
+
+function numberValue(id) {
+  const value = Number($(id)?.value);
+  return Number.isFinite(value) ? value : 0;
 }
-function addPlan(){
- const name=document.getElementById("planName").value.trim();
- if(!name)return alert("Plan adını yaz.");
- data.plans.push({day:document.getElementById("planDay").value,name,notes:document.getElementById("planNotes").value});
- saveData();renderAll();
+
+async function loadUserData() {
+  if (!currentUser) return;
+
+  const { data: saved, error } = await client
+    .from("user_data")
+    .select("data")
+    .eq("user_id", currentUser.id)
+    .maybeSingle();
+
+  if (error) throw error;
+
+  appData = { ...emptyData(), ...(saved?.data || {}) };
+  appData.profile = appData.profile || {};
+
+  const { data: profile, error: profileError } = await client
+    .from("profiles")
+    .select("*")
+    .eq("user_id", currentUser.id)
+    .maybeSingle();
+
+  if (profileError) throw profileError;
+
+  if (profile) {
+    appData.profile = {
+      ...appData.profile,
+      full_name: profile.full_name || appData.profile.full_name || "",
+      age: profile.age ?? appData.profile.age ?? "",
+      height_cm: profile.height_cm ?? appData.profile.height_cm ?? "",
+      weight_kg: profile.weight_kg ?? appData.profile.weight_kg ?? "",
+      target_weight_kg: profile.target_weight_kg ?? appData.profile.target_weight_kg ?? "",
+      gender: profile.gender || appData.profile.gender || "",
+      fitness_goal: profile.fitness_goal || appData.profile.fitness_goal || "",
+      activity_level: profile.activity_level || appData.profile.activity_level || "",
+      goal_weight_date: profile.goal_weight_date || appData.profile.goal_weight_date || "",
+      notes: profile.notes || appData.profile.notes || ""
+    };
+  }
 }
-function listHtml(items,formatter){
- if(!items.length)return '<p class="muted">Henüz kayıt yok.</p>';
- return items.map(formatter).join("");
+
+async function saveUserData() {
+  if (!currentUser || saving) return;
+  saving = true;
+
+  try {
+    const { error } = await client.from("user_data").upsert({
+      user_id: currentUser.id,
+      data: appData,
+      updated_at: new Date().toISOString()
+    }, { onConflict: "user_id" });
+
+    if (error) throw error;
+    showMessage("saveStatus", "Verilerin kaydedildi.");
+  } catch (error) {
+    console.error("Veri kaydetme hatası:", error);
+    showMessage("saveStatus", "Kaydedilemedi: " + error.message, true);
+  } finally {
+    saving = false;
+  }
 }
-function renderAll(){
- document.getElementById("workoutList").innerHTML=listHtml(data.workouts,x=>`<div class="card"><b>${escapeHtml(x.name)}</b><p>${escapeHtml(x.sets)} set × ${escapeHtml(x.reps)} tekrar · ${escapeHtml(x.weight)} kg</p><small class="muted">${escapeHtml(x.date)} ${escapeHtml(x.notes)}</small></div>`);
- document.getElementById("foodList").innerHTML=listHtml(data.foods,x=>`<div class="card"><b>${escapeHtml(x.name)}</b><p>Kalori: ${escapeHtml(x.calories||"—")} · Protein: ${escapeHtml(x.protein||"—")} g · Karbonhidrat: ${escapeHtml(x.carbs||"—")} g · Yağ: ${escapeHtml(x.fat||"—")} g</p><small class="muted">${escapeHtml(x.date)}</small></div>`);
- document.getElementById("recoveryList").innerHTML=listHtml(data.recoveries,x=>`<div class="card"><b>${escapeHtml(x.date)}</b><p>Uyku: ${escapeHtml(x.sleep)} saat · Yorgunluk: ${escapeHtml(x.soreness)}/5</p><p>${escapeHtml(x.notes)}</p></div>`);
- document.getElementById("measureList").innerHTML=listHtml(data.measurements,x=>`<div class="card"><b>${escapeHtml(x.date)}</b><p>Kilo: ${escapeHtml(x.weight)} kg · Göğüs: ${escapeHtml(x.chest)} cm · Bel: ${escapeHtml(x.waist)} cm · Kol: ${escapeHtml(x.arm)} cm · Bacak: ${escapeHtml(x.leg)} cm</p></div>`);
- document.getElementById("planList").innerHTML=listHtml(data.plans,x=>`<div class="card"><b>${escapeHtml(x.day)} — ${escapeHtml(x.name)}</b><p>${escapeHtml(x.notes)}</p></div>`);
- updateDashboard();
+
+async function saveProfile() {
+  if (!currentUser) return;
+
+  const profile = {
+    user_id: currentUser.id,
+    full_name: $("profileName").value.trim(),
+    age: $("profileAge").value ? numberValue("profileAge") : null,
+    height_cm: $("profileHeight").value ? numberValue("profileHeight") : null,
+    weight_kg: $("profileWeight").value ? numberValue("profileWeight") : null,
+    target_weight_kg: $("profileTarget").value ? numberValue("profileTarget") : null,
+    gender: $("profileGender").value || null,
+    fitness_goal: $("profileGoal").value || null,
+    activity_level: $("profileActivity").value || null,
+    goal_weight_date: $("profileDate").value || null,
+    notes: $("profileNotes").value.trim() || null,
+    updated_at: new Date().toISOString()
+  };
+
+  if (profile.age !== null && (profile.age < 13 || profile.age > 100)) {
+    showMessage("saveStatus", "Yaş bilgisi 13 ile 100 arasında olmalı.", true);
+    return;
+  }
+  if (profile.height_cm !== null && (profile.height_cm < 80 || profile.height_cm > 250)) {
+    showMessage("saveStatus", "Boy bilgisini kontrol et.", true);
+    return;
+  }
+
+  const { error } = await client.from("profiles").upsert(profile, { onConflict: "user_id" });
+  if (error) {
+    showMessage("saveStatus", "Profil kaydedilemedi: " + error.message, true);
+    return;
+  }
+
+  appData.profile = {
+    full_name: profile.full_name,
+    age: profile.age ?? "",
+    height_cm: profile.height_cm ?? "",
+    weight_kg: profile.weight_kg ?? "",
+    target_weight_kg: profile.target_weight_kg ?? "",
+    gender: profile.gender || "",
+    fitness_goal: profile.fitness_goal || "",
+    activity_level: profile.activity_level || "",
+    goal_weight_date: profile.goal_weight_date || "",
+    notes: profile.notes || ""
+  };
+
+  await saveUserData();
+  showMessage("saveStatus", "Profilin başarıyla kaydedildi.");
+  renderOverviewStats();
 }
-function updateDashboard(){
- document.getElementById("workoutCount").textContent=data.workouts.length;
- document.getElementById("foodCount").textContent=data.foods.length;
- document.getElementById("measureCount").textContent=data.measurements.length;
- const recent=[...(data.workouts||[]).slice(0,3).map(x=>"Antrenman: "+x.name),...(data.foods||[]).slice(0,3).map(x=>"Beslenme: "+x.name)];
- document.getElementById("recentActivity").innerHTML=recent.length?recent.map(x=>`<p>${escapeHtml(x)}</p>`).join(""):'<p class="muted">Henüz kayıt bulunmuyor. İlk kaydını oluşturmak için modüllerden birini aç.</p>';
+
+function renderOverviewStats() {
+  const p = appData.profile || {};
+  const weight = p.weight_kg || "—";
+  const target = p.target_weight_kg || "—";
+  const workoutCount = appData.workouts.length;
+  const foodCount = appData.foods.length;
+
+  const el = $("overviewStats");
+  if (!el) return;
+
+  el.innerHTML = `
+    <div class="stat"><small>Güncel kilo</small><strong>${escapeHTML(weight)}${weight === "—" ? "" : " kg"}</strong></div>
+    <div class="stat"><small>Hedef kilo</small><strong>${escapeHTML(target)}${target === "—" ? "" : " kg"}</strong></div>
+    <div class="stat"><small>Antrenman kaydı</small><strong>${workoutCount}</strong></div>
+    <div class="stat"><small>Beslenme kaydı</small><strong>${foodCount}</strong></div>`;
 }
-const exercises=[
- ["Bench Press","Göğüs"],["Incline Dumbbell Press","Üst göğüs"],["Push-up","Göğüs"],["Chest Fly","Göğüs"],["Pull-up","Sırt"],["Lat Pulldown","Sırt"],["Barbell Row","Sırt"],["Seated Cable Row","Sırt"],["Shoulder Press","Omuz"],["Lateral Raise","Yan omuz"],["Front Raise","Ön omuz"],["Face Pull","Arka omuz"],["Barbell Curl","Biceps"],["Hammer Curl","Biceps"],["Triceps Pushdown","Triceps"],["Overhead Triceps Extension","Triceps"],["Squat","Bacak"],["Leg Press","Bacak"],["Romanian Deadlift","Arka bacak"],["Leg Curl","Arka bacak"],["Calf Raise","Baldır"]
+
+function renderOverview() {
+  return `
+    <div class="eyebrow">YOUR JOURNEY</div>
+    <h1 class="page-title">Genel Bakış</h1>
+    <p class="muted">Gelişimini takip et. Her gün küçük bir adım.</p>
+    <div class="cards" id="overviewStats"></div>
+    <div class="panel">
+      <h3>Hoş geldin, ${escapeHTML(appData.profile?.full_name || currentUser?.email || "sporcu")}!</h3>
+      <p class="muted">PROJECT PHYSIQUE hesabın hazır. Profilini tamamla ve antrenman kayıtlarını oluşturmaya başla.</p>
+      <button class="btn" data-goto="profile">Profilimi tamamla</button>
+    </div>
+    <div class="panel">
+      <h3>Son antrenmanlar</h3>
+      ${renderSimpleList(appData.workouts.slice(-3).reverse(), item => `${escapeHTML(item.exercise)} · ${escapeHTML(item.sets)} set × ${escapeHTML(item.reps)} tekrar`, item => dateText(item.date))}
+    </div>
+    <div class="panel">
+      <h3>Son beslenme kayıtları</h3>
+      ${renderSimpleList(appData.foods.slice(-3).reverse(), item => `${escapeHTML(item.food)} · ${escapeHTML(item.calories)} kcal`, item => dateText(item.date))}
+    </div>
+    <p id="saveStatus" class="message" role="status"></p>`;
+}
+
+function renderSimpleList(items, titleFn, subFn) {
+  if (!items.length) return `<p class="empty">Henüz kayıt bulunmuyor.</p>`;
+  return `<div class="list">${items.map(item => `
+    <div class="list-item"><div><strong>${titleFn(item)}</strong><small>${subFn(item)}</small></div></div>
+  `).join("")}</div>`;
+}
+
+function renderProfile() {
+  const p = appData.profile || {};
+  return `
+    <div class="eyebrow">YOUR PROFILE</div>
+    <h1 class="page-title">Profilim</h1>
+    <p class="muted">Kişisel bilgilerini ve hedeflerini düzenle.</p>
+    <div class="panel">
+      <form id="profileForm">
+        <div class="form-grid">
+          <div class="field"><label>Ad soyad</label><input id="profileName" maxlength="80" value="${escapeHTML(p.full_name)}"></div>
+          <div class="field"><label>Yaş</label><input id="profileAge" type="number" min="13" max="100" value="${escapeHTML(p.age)}"></div>
+          <div class="field"><label>Boy (cm)</label><input id="profileHeight" type="number" min="80" max="250" step="0.1" value="${escapeHTML(p.height_cm)}"></div>
+          <div class="field"><label>Güncel kilo (kg)</label><input id="profileWeight" type="number" min="20" max="400" step="0.1" value="${escapeHTML(p.weight_kg)}"></div>
+          <div class="field"><label>Hedef kilo (kg)</label><input id="profileTarget" type="number" min="20" max="400" step="0.1" value="${escapeHTML(p.target_weight_kg)}"></div>
+          <div class="field"><label>Cinsiyet</label><select id="profileGender">
+            <option value="">Seç</option><option ${p.gender==="Erkek"?"selected":""}>Erkek</option><option ${p.gender==="Kadın"?"selected":""}>Kadın</option><option ${p.gender==="Belirtmek istemiyorum"?"selected":""}>Belirtmek istemiyorum</option>
+          </select></div>
+          <div class="field"><label>Fitness hedefi</label><select id="profileGoal">
+            <option value="">Seç</option>
+            <option value="Kas kazanımı" ${p.fitness_goal==="Kas kazanımı"?"selected":""}>Kas kazanımı</option>
+            <option value="Güç kazanımı" ${p.fitness_goal==="Güç kazanımı"?"selected":""}>Güç kazanımı</option>
+            <option value="Genel fitness" ${p.fitness_goal==="Genel fitness"?"selected":""}>Genel fitness</option>
+            <option value="Dayanıklılık" ${p.fitness_goal==="Dayanıklılık"?"selected":""}>Dayanıklılık</option>
+          </select></div>
+          <div class="field"><label>Aktivite düzeyi</label><select id="profileActivity">
+            <option value="">Seç</option>
+            <option value="Az hareketli" ${p.activity_level==="Az hareketli"?"selected":""}>Az hareketli</option>
+            <option value="Orta hareketli" ${p.activity_level==="Orta hareketli"?"selected":""}>Orta hareketli</option>
+            <option value="Çok hareketli" ${p.activity_level==="Çok hareketli"?"selected":""}>Çok hareketli</option>
+          </select></div>
+          <div class="field"><label>Hedef tarihi</label><input id="profileDate" type="date" value="${escapeHTML(p.goal_weight_date)}"></div>
+        </div>
+        <div class="field"><label>Notlar</label><textarea id="profileNotes" maxlength="1000">${escapeHTML(p.notes)}</textarea></div>
+        <button class="btn" type="submit">Profili kaydet</button>
+      </form>
+      <p id="saveStatus" class="message" role="status"></p>
+    </div>`;
+}
+
+function renderWorkouts() {
+  return `
+    <div class="eyebrow">TRAINING LOG</div><h1 class="page-title">Antrenman Takibi</h1>
+    <p class="muted">Antrenmanlarını kaydet ve gelişimini takip et.</p>
+    <div class="panel">
+      <h3>Yeni antrenman kaydı</h3>
+      <form id="workoutForm">
+        <div class="form-grid">
+          <div class="field"><label>Tarih</label><input id="workDate" type="date" value="${today()}" required></div>
+          <div class="field"><label>Egzersiz</label><input id="workExercise" maxlength="100" placeholder="Örn. Bench Press" required></div>
+          <div class="field"><label>Set</label><input id="workSets" type="number" min="1" max="30" required></div>
+          <div class="field"><label>Tekrar</label><input id="workReps" type="number" min="1" max="200" required></div>
+          <div class="field"><label>Ağırlık (kg)</label><input id="workWeight" type="number" min="0" max="1000" step="0.5" value="0"></div>
+          <div class="field"><label>RIR</label><input id="workRir" type="number" min="0" max="10" placeholder="İsteğe bağlı"></div>
+        </div>
+        <div class="field"><label>Not</label><textarea id="workNotes" maxlength="500" placeholder="Antrenman notların..."></textarea></div>
+        <button class="btn" type="submit">Antrenmanı kaydet</button>
+      </form>
+      <p id="saveStatus" class="message" role="status"></p>
+    </div>
+    <div class="panel"><h3>Antrenman geçmişi</h3>
+      ${appData.workouts.length ? `<div class="list">${appData.workouts.slice().reverse().map(item => `
+        <div class="list-item"><div><strong>${escapeHTML(item.exercise)}</strong><small>${dateText(item.date)} · ${escapeHTML(item.sets)} set × ${escapeHTML(item.reps)} tekrar · ${escapeHTML(item.weight)} kg ${item.rir!=="" ? "· RIR "+escapeHTML(item.rir):""}</small><small>${escapeHTML(item.notes)}</small></div><button class="btn danger small" data-delete="workouts" data-id="${escapeHTML(item.id)}">Sil</button></div>`).join("")}</div>` : `<p class="empty">Henüz antrenman eklemedin.</p>`}
+    </div>`;
+}
+
+const exerciseList = [
+["Bench Press","Göğüs"],["Incline Bench Press","Üst göğüs"],["Dumbbell Fly","Göğüs"],["Push-up","Göğüs"],["Shoulder Press","Omuz"],["Lateral Raise","Yan omuz"],["Front Raise","Ön omuz"],["Face Pull","Arka omuz"],["Pull-up","Sırt"],["Lat Pulldown","Kanat"],["Barbell Row","Sırt"],["Seated Cable Row","Sırt"],["Deadlift","Arka zincir"],["Squat","Bacak"],["Leg Press","Bacak"],["Leg Extension","Ön bacak"],["Leg Curl","Arka bacak"],["Romanian Deadlift","Arka bacak"],["Calf Raise","Baldır"],["Biceps Curl","Biceps"],["Triceps Pushdown","Triceps"]
 ];
-document.getElementById("exerciseList").innerHTML=exercises.map(x=>`<div class="exercise"><b>${escapeHtml(x[0])}</b><small>${escapeHtml(x[1])}</small></div>`).join("");
 
-db.auth.onAuthStateChange(async(event,session)=>{
- if(event==="SIGNED_IN"&&session?.user&&!currentUser){
-  currentUser=session.user;
-  try{await loadUserData();openApp()}catch(e){console.error(e);alert("Kullanıcı verileri yüklenemedi: "+e.message)}
- }
+function renderExercises() {
+  return `
+    <div class="eyebrow">EXERCISE LIBRARY</div><h1 class="page-title">Egzersiz Kütüphanesi</h1>
+    <p class="muted">Temel egzersizleri kas gruplarına göre incele.</p>
+    <div class="panel"><div class="field"><label>Egzersiz ara</label><input id="exerciseSearch" placeholder="Egzersiz veya kas grubu ara..."></div>
+    <div class="exercise-grid" id="exerciseGrid">${exerciseList.map(([name,muscle]) => `
+      <div class="exercise" data-search="${escapeHTML((name+" "+muscle).toLowerCase())}"><b>${escapeHTML(name)}</b><small>${escapeHTML(muscle)}</small></div>
+    `).join("")}</div></div>`;
+}
+
+function renderNutrition() {
+  return `
+    <div class="eyebrow">NUTRITION TRACKER</div><h1 class="page-title">Beslenme Takibi</h1>
+    <p class="muted">Yediklerini ve yaklaşık besin değerlerini kaydet.</p>
+    <div class="panel">
+      <h3>Öğün ekle</h3>
+      <form id="foodForm">
+        <div class="form-grid">
+          <div class="field"><label>Tarih</label><input id="foodDate" type="date" value="${today()}" required></div>
+          <div class="field"><label>Öğün</label><select id="foodMeal"><option>Kahvaltı</option><option>Öğle</option><option>Akşam</option><option>Ara öğün</option></select></div>
+          <div class="field"><label>Yiyecek</label><input id="foodName" maxlength="100" required placeholder="Örn. Yumurta"></div>
+          <div class="field"><label>Miktar / porsiyon</label><input id="foodAmount" maxlength="60" placeholder="Örn. 2 adet"></div>
+          <div class="field"><label>Kalori (kcal)</label><input id="foodCalories" type="number" min="0" max="10000" value="0"></div>
+          <div class="field"><label>Protein (g)</label><input id="foodProtein" type="number" min="0" max="1000" step="0.1" value="0"></div>
+          <div class="field"><label>Karbonhidrat (g)</label><input id="foodCarbs" type="number" min="0" max="1000" step="0.1" value="0"></div>
+          <div class="field"><label>Yağ (g)</label><input id="foodFat" type="number" min="0" max="1000" step="0.1" value="0"></div>
+        </div>
+        <button class="btn" type="submit">Öğünü kaydet</button>
+      </form>
+      <p id="saveStatus" class="message" role="status"></p>
+    </div>
+    <div class="panel"><h3>Beslenme kayıtları</h3>
+      ${appData.foods.length ? `<div class="list">${appData.foods.slice().reverse().map(item => `
+        <div class="list-item"><div><strong>${escapeHTML(item.food)} · ${escapeHTML(item.meal)}</strong><small>${dateText(item.date)} · ${escapeHTML(item.amount)} · ${escapeHTML(item.calories)} kcal</small><small>Protein ${escapeHTML(item.protein)} g · Karbonhidrat ${escapeHTML(item.carbs)} g · Yağ ${escapeHTML(item.fat)} g</small></div><button class="btn danger small" data-delete="foods" data-id="${escapeHTML(item.id)}">Sil</button></div>`).join("")}</div>` : `<p class="empty">Henüz beslenme kaydı yok.</p>`}
+    </div>`;
+}
+
+function renderRecovery() {
+  return `
+    <div class="eyebrow">RECOVERY</div><h1 class="page-title">Toparlanma</h1>
+    <p class="muted">Uyku, enerji ve kas ağrısı kayıtlarını takip et.</p>
+    <div class="panel"><h3>Günlük toparlanma kaydı</h3>
+      <form id="recoveryForm">
+        <div class="form-grid">
+          <div class="field"><label>Tarih</label><input id="recDate" type="date" value="${today()}" required></div>
+          <div class="field"><label>Uyku (saat)</label><input id="recSleep" type="number" min="0" max="24" step="0.5" required></div>
+          <div class="field"><label>Enerji (1-10)</label><input id="recEnergy" type="number" min="1" max="10" required></div>
+          <div class="field"><label>Kas ağrısı (1-10)</label><input id="recSoreness" type="number" min="1" max="10" required></div>
+        </div>
+        <div class="field"><label>Notlar</label><textarea id="recNotes" maxlength="500"></textarea></div>
+        <button class="btn" type="submit">Kaydı ekle</button>
+      </form>
+      <p id="saveStatus" class="message" role="status"></p>
+    </div>
+    <div class="panel"><h3>Geçmiş kayıtlar</h3>
+      ${appData.recoveries.length ? `<div class="list">${appData.recoveries.slice().reverse().map(item => `
+        <div class="list-item"><div><strong>${dateText(item.date)}</strong><small>Uyku: ${escapeHTML(item.sleep)} saat · Enerji: ${escapeHTML(item.energy)}/10 · Kas ağrısı: ${escapeHTML(item.soreness)}/10</small><small>${escapeHTML(item.notes)}</small></div><button class="btn danger small" data-delete="recoveries" data-id="${escapeHTML(item.id)}">Sil</button></div>`).join("")}</div>` : `<p class="empty">Henüz toparlanma kaydı yok.</p>`}
+    </div>`;
+}
+
+function renderMeasurements() {
+  return `
+    <div class="eyebrow">BODY TRACKING</div><h1 class="page-title">Vücut Takibi</h1>
+    <p class="muted">Ölçümlerini aynı koşullarda ve düzenli aralıklarla kaydet.</p>
+    <div class="panel"><h3>Yeni ölçüm</h3>
+      <form id="measurementForm">
+        <div class="form-grid">
+          <div class="field"><label>Tarih</label><input id="measureDate" type="date" value="${today()}" required></div>
+          <div class="field"><label>Kilo (kg)</label><input id="measureWeight" type="number" min="20" max="400" step="0.1" required></div>
+          <div class="field"><label>Bel (cm)</label><input id="measureWaist" type="number" min="1" max="300" step="0.1"></div>
+          <div class="field"><label>Göğüs (cm)</label><input id="measureChest" type="number" min="1" max="300" step="0.1"></div>
+          <div class="field"><label>Kol (cm)</label><input id="measureArm" type="number" min="1" max="150" step="0.1"></div>
+          <div class="field"><label>Omuz (cm)</label><input id="measureShoulder" type="number" min="1" max="300" step="0.1"></div>
+          <div class="field"><label>Kalça (cm)</label><input id="measureHip" type="number" min="1" max="300" step="0.1"></div>
+          <div class="field"><label>Uyluk (cm)</label><input id="measureThigh" type="number" min="1" max="150" step="0.1"></div>
+          <div class="field"><label>Baldır (cm)</label><input id="measureCalf" type="number" min="1" max="100" step="0.1"></div>
+        </div>
+        <button class="btn" type="submit">Ölçümü kaydet</button>
+      </form>
+      <p id="saveStatus" class="message" role="status"></p>
+    </div>
+    <div class="panel"><h3>Ölçüm geçmişi</h3>
+      ${appData.measurements.length ? `<div class="table-scroll"><table><thead><tr><th>Tarih</th><th>Kilo</th><th>Bel</th><th>Göğüs</th><th>Kol</th><th></th></tr></thead><tbody>${appData.measurements.slice().reverse().map(item => `
+        <tr><td>${dateText(item.date)}</td><td>${escapeHTML(item.weight)} kg</td><td>${escapeHTML(item.waist || "—")}</td><td>${escapeHTML(item.chest || "—")}</td><td>${escapeHTML(item.arm || "—")}</td><td><button class="btn danger small" data-delete="measurements" data-id="${escapeHTML(item.id)}">Sil</button></td></tr>`).join("")}</tbody></table></div>` : `<p class="empty">Henüz ölçüm eklemedin.</p>`}
+    </div>`;
+}
+
+function renderPlanner() {
+  return `
+    <div class="eyebrow">WEEKLY PLANNER</div><h1 class="page-title">Haftalık Planlayıcı</h1>
+    <p class="muted">Antrenman ve dinlenme günlerini planla.</p>
+    <div class="panel"><h3>Plana yeni görev ekle</h3>
+      <form id="planForm">
+        <div class="form-grid">
+          <div class="field"><label>Tarih</label><input id="planDate" type="date" value="${today()}" required></div>
+          <div class="field"><label>Aktivite</label><input id="planTitle" maxlength="100" placeholder="Örn. Göğüs antrenmanı" required></div>
+          <div class="field"><label>Tür</label><select id="planType"><option>Antrenman</option><option>Dinlenme</option><option>Kardiyo</option><option>Esneme</option><option>Diğer</option></select></div>
+        </div>
+        <div class="field"><label>Not</label><textarea id="planNotes" maxlength="500"></textarea></div>
+        <button class="btn" type="submit">Plana ekle</button>
+      </form>
+      <p id="saveStatus" class="message" role="status"></p>
+    </div>
+    <div class="panel"><h3>Planın</h3>
+      ${appData.plans.length ? `<div class="list">${appData.plans.slice().sort((a,b)=>a.date.localeCompare(b.date)).map(item => `
+        <div class="list-item"><div><strong>${escapeHTML(item.title)} · ${escapeHTML(item.type)}</strong><small>${dateText(item.date)}</small><small>${escapeHTML(item.notes)}</small></div><button class="btn danger small" data-delete="plans" data-id="${escapeHTML(item.id)}">Sil</button></div>`).join("")}</div>` : `<p class="empty">Henüz plan oluşturmadın.</p>`}
+    </div>`;
+}
+
+function renderTab() {
+  const renderers = {
+    overview: renderOverview,
+    profile: renderProfile,
+    workouts: renderWorkouts,
+    exercises: renderExercises,
+    nutrition: renderNutrition,
+    recovery: renderRecovery,
+    measurements: renderMeasurements,
+    planner: renderPlanner
+  };
+
+  mainContent.innerHTML = (renderers[activeTab] || renderOverview)();
+
+  if (activeTab === "overview") renderOverviewStats();
+}
+
+function makeId() {
+  if (window.crypto && typeof window.crypto.randomUUID === "function") {
+    return window.crypto.randomUUID();
+  }
+  return String(Date.now()) + "-" + Math.random().toString(16).slice(2);
+}
+
+async function addRecord(collection, record) {
+  appData[collection].push({ id: makeId(), ...record });
+  await saveUserData();
+  renderTab();
+}
+
+async function deleteRecord(collection, id) {
+  if (!Array.isArray(appData[collection])) return;
+  appData[collection] = appData[collection].filter(item => item.id !== id);
+  await saveUserData();
+  renderTab();
+}
+
+$("loginNav").addEventListener("click", () => showAuth("login"));
+$("signupNav").addEventListener("click", () => showAuth("signup"));
+$("heroLogin").addEventListener("click", () => showAuth("login"));
+$("startBtn").addEventListener("click", () => showAuth("signup"));
+$("bottomSignup").addEventListener("click", () => showAuth("signup"));
+$("backHome").addEventListener("click", showLanding);
+
+$("switchAuth").addEventListener("click", event => {
+  event.preventDefault();
+  showAuth(authMode === "signup" ? "login" : "signup");
 });
-(async()=>{
- const {data:{session}}=await db.auth.getSession();
- if(session?.user){
-  currentUser=session.user;
-  try{await loadUserData();openApp()}catch(e){console.error(e);alert("Veriler yüklenemedi: "+e.message)}
- }
-})();
+
+$("authForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  const email = $("authEmail").value.trim().toLowerCase();
+  const password = $("authPassword").value;
+  const name = $("authName").value.trim();
+
+  if (password.length < 8) {
+    showMessage("authMessage", "Şifre en az 8 karakter olmalı.", true);
+    return;
+  }
+
+  $("authSubmit").disabled = true;
+  $("authSubmit").textContent = "İşleniyor...";
+  showMessage("authMessage", "");
+
+  try {
+    if (authMode === "signup") {
+      const { data, error } = await client.auth.signUp({
+        email,
+        password,
+        options: {
+          data: { full_name: name },
+          emailRedirectTo: window.location.origin
+        }
+      });
+
+      if (error) throw error;
+
+      if (data.session) {
+        currentUser = data.user;
+        await loadUserData();
+        if (name && !appData.profile.full_name) {
+          appData.profile.full_name = name;
+        }
+        showApp();
+      } else {
+        showMessage("authMessage", "Kayıt başarılı! E-posta adresine gelen doğrulama bağlantısına tıkla. Ardından giriş yap.");
+      }
+    } else {
+      const { data, error } = await client.auth.signInWithPassword({ email, password });
+      if (error) throw error;
+      currentUser = data.user;
+      await loadUserData();
+      showApp();
+    }
+  } catch (error) {
+    console.error("Kimlik doğrulama hatası:", error);
+    showMessage("authMessage", error.message || "Bir hata oluştu. Bilgilerini kontrol et.", true);
+  } finally {
+    $("authSubmit").disabled = false;
+    $("authSubmit").textContent = authMode === "signup" ? "Hesap oluştur" : "Giriş yap";
+  }
+});
+
+$("logoutBtn").addEventListener("click", async () => {
+  const { error } = await client.auth.signOut();
+  if (error) {
+    alert("Çıkış yapılamadı: " + error.message);
+    return;
+  }
+  currentUser = null;
+  appData = emptyData();
+  showLanding();
+});
+
+document.querySelectorAll(".tab-btn").forEach(button => {
+  button.addEventListener("click", () => setActiveTab(button.dataset.tab));
+});
+
+mainContent.addEventListener("click", async event => {
+  const goto = event.target.closest("[data-goto]");
+  if (goto) {
+    setActiveTab(goto.dataset.goto);
+    return;
+  }
+
+  const deleteButton = event.target.closest("[data-delete]");
+  if (deleteButton) {
+    const collection = deleteButton.dataset.delete;
+    const id = deleteButton.dataset.id;
+    if (confirm("Bu kaydı silmek istediğine emin misin?")) {
+      await deleteRecord(collection, id);
+    }
+  }
+});
+
+mainContent.addEventListener("submit", async event => {
+  event.preventDefault();
+  const form = event.target;
+
+  try {
+    if (form.id === "profileForm") {
+      await saveProfile();
+      return;
+    }
+
+    if (form.id === "workoutForm") {
+      const sets = numberValue("workSets");
+      const reps = numberValue("workReps");
+      const weight = numberValue("workWeight");
+      if (sets < 1 || reps < 1 || weight < 0) throw new Error("Antrenman değerlerini kontrol et.");
+
+      await addRecord("workouts", {
+        date: $("workDate").value,
+        exercise: $("workExercise").value.trim(),
+        sets, reps, weight,
+        rir: $("workRir").value,
+        notes: $("workNotes").value.trim()
+      });
+      return;
+    }
+
+    if (form.id === "foodForm") {
+      await addRecord("foods", {
+        date: $("foodDate").value,
+        meal: $("foodMeal").value,
+        food: $("foodName").value.trim(),
+        amount: $("foodAmount").value.trim(),
+        calories: numberValue("foodCalories"),
+        protein: numberValue("foodProtein"),
+        carbs: numberValue("foodCarbs"),
+        fat: numberValue("foodFat")
+      });
+      return;
+    }
+
+    if (form.id === "recoveryForm") {
+      await addRecord("recoveries", {
+        date: $("recDate").value,
+        sleep: numberValue("recSleep"),
+        energy: numberValue("recEnergy"),
+        soreness: numberValue("recSoreness"),
+        notes: $("recNotes").value.trim()
+      });
+      return;
+    }
+
+    if (form.id === "measurementForm") {
+      await addRecord("measurements", {
+        date: $("measureDate").value,
+        weight: numberValue("measureWeight"),
+        waist: $("measureWaist").value,
+        chest: $("measureChest").value,
+        arm: $("measureArm").value,
+        shoulder: $("measureShoulder").value,
+        hip: $("measureHip").value,
+        thigh: $("measureThigh").value,
+        calf: $("measureCalf").value
+      });
+      return;
+    }
+
+    if (form.id === "planForm") {
+      await addRecord("plans", {
+        date: $("planDate").value,
+        title: $("planTitle").value.trim(),
+        type: $("planType").value,
+        notes: $("planNotes").value.trim()
+      });
+    }
+  } catch (error) {
+    console.error("Form hatası:", error);
+    const status = $("saveStatus");
+    if (status) showMessage("saveStatus", error.message || "Kayıt sırasında hata oluştu.", true);
+    else alert(error.message || "Kayıt sırasında hata oluştu.");
+  }
+});
+
+mainContent.addEventListener("input", event => {
+  if (event.target.id === "exerciseSearch") {
+    const query = event.target.value.toLowerCase().trim();
+    document.querySelectorAll("#exerciseGrid .exercise").forEach(card => {
+      card.classList.toggle("hidden", !card.dataset.search.includes(query));
+    });
+  }
+});
+
+async function initialize() {
+  try {
+    const { data, error } = await client.auth.getSession();
+    if (error) throw error;
+
+    if (data.session?.user) {
+      currentUser = data.session.user;
+      await loadUserData();
+      showApp();
+    } else {
+      showLanding();
+    }
+  } catch (error) {
+    console.error("Başlatma hatası:", error);
+    showLanding();
+  }
+}
+
+client.auth.onAuthStateChange(async (event, session) => {
+  if (event === "SIGNED_OUT") {
+    currentUser = null;
+    appData = emptyData();
+    showLanding();
+  }
+});
+
+initialize();
 </script>
 </body>
 </html>
